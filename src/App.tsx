@@ -1,25 +1,17 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import PatientAppointmentSearch from "./Pages/ManualArrive/index";
+import Index from "./Pages/V4/infopage";
+import ActivePatientsView from "./Pages/ManualArrive/ActivePatientsView";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/search" element={<PatientAppointmentSearch />} />
+        <Route path="/" element={<Index />} />
+        <Route path="/active" element={<ActivePatientsView />} />
+      </Routes>
+    </Router>
   );
 }
 
